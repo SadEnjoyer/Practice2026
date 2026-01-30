@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Система мониторинга фермы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<div class="container">
+    <h1>Система мониторинга фермы</h1>
+
+    <div class="upload-box">
+        <h2>Загрузите фото для анализа</h2>
+
+        <form action="/analyze" method="post" enctype="multipart/form-data" class="form">
+            <input type="file" name="image" accept="image/*" required />
+            <button type="submit">Запустить обработку</button>
+        </form>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+
+    <div class="result">
+        <h2>Результат анализа:</h2>
+
+        {% if cow_count is not none %}
+        <p>На ферме обнаружено коров: <b>{{ cow_count }}</b></p>
+
+        {% if result_image_url %}
+        <div class="image-wrap">
+            <img src="{{ result_image_url }}" alt="Результат детекции" />
+        </div>
+        {% endif %}
+        {% else %}
+        <p class="muted">Загрузите изображение, чтобы получить результат.</p>
+        {% endif %}
+    </div>
+
+    <div class="export">
+        <form action="{{ url_for('export_history') }}" method="get">
+            <button type="submit">Скачать отчет в EXCEL</button>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>
